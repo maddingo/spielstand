@@ -77,10 +77,7 @@ class EntryTest {
 
     @Test
     fun screenStateSurvivesBeingSaved() {
-        val state = ScreenState(
-            overlay = Overlay.EditScore(roundId = 3, playerId = 1, input = ScoreInput.of(-8)),
-            draft = RoundDraft.start(listOf(1, 2)).edit { it.digit(4) }.next(),
-        )
+        val state = ScreenState(Overlay.EditScore(roundId = 3, playerId = 1, input = ScoreInput.of(-8)))
         assertEquals(state, ScreenState.decode(state.encode()))
         assertEquals(ScreenState(), ScreenState.decode("nonsense"))
     }

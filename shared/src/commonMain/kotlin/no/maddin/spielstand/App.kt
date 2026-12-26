@@ -75,9 +75,8 @@ fun App(store: GameStore) {
                     hasPlayers = game.players.isNotEmpty(),
                     onAddPlayers = { screen = screen.copy(overlay = Overlay.Players) },
                     onAddRound = {
-                        val ids = game.players.map { it.id }
-                        val draft = screen.draft?.withPlayers(ids) ?: RoundDraft.start(ids)
-                        screen = ScreenState(Overlay.NewRound, draft)
+                        store.update { it.startRound() }
+                        screen = ScreenState(Overlay.NewRound)
                     },
                 )
             },
@@ -106,14 +105,14 @@ fun App(store: GameStore) {
 
             Overlay.Players -> PlayersSheet(game = game, onChange = store::update, onClose = close)
 
-            Overlay.NewRound -> screen.draft?.let { draft ->
+            Overlay.NewRound -> game.draft?.let { draft ->
                 NewRoundSheet(
                     game = game,
                     draft = draft,
-                    onDraftChange = { screen = screen.copy(draft = it) },
+                    onDraftChange = { change -> store.update { it.editDraft(change) } },
                     onSave = {
-                        store.update { it.addRound(draft.scores) }
-                        screen = ScreenState()
+                        store.update { it.saveDraft() }
+                        close()
                     },
                     onClose = close,
                 )

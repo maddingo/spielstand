@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,6 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import no.maddin.spielstand.resources.Res
 import no.maddin.spielstand.resources.delete_round
 import no.maddin.spielstand.resources.no_players
@@ -39,8 +41,9 @@ import no.maddin.spielstand.resources.round_label
 import no.maddin.spielstand.resources.total
 import org.jetbrains.compose.resources.stringResource
 
-private val LabelWidth = 76.dp
-private val MinPlayerWidth = 84.dp
+// Together these fit four players on a phone 360 dp wide.
+private val LabelWidth = 72.dp
+private val MinPlayerWidth = 72.dp
 
 /** Names and totals stay on top; the round labels stay on the left. */
 @Composable
@@ -82,7 +85,11 @@ fun Scoreboard(
                         color = MaterialTheme.colorScheme.primary,
                         textAlign = TextAlign.Center,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        // A shortened number would be wrong, so shrink it instead.
+                        autoSize = TextAutoSize.StepBased(
+                            minFontSize = 8.sp,
+                            maxFontSize = MaterialTheme.typography.headlineSmall.fontSize,
+                        ),
                     )
                 }
             }
@@ -134,6 +141,7 @@ private fun RoundRow(
                         onClick = { onEditScore(round, player) },
                     )
                     .width(playerWidth),
+                shrink = true,
             )
         }
     }
@@ -165,6 +173,7 @@ private fun CellText(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onSurface,
+    shrink: Boolean = false,
 ) {
     Box(modifier.heightIn(min = 48.dp), contentAlignment = Alignment.Center) {
         Text(
@@ -174,7 +183,12 @@ private fun CellText(
             color = color,
             textAlign = TextAlign.Center,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            overflow = if (shrink) TextOverflow.Clip else TextOverflow.Ellipsis,
+            autoSize = if (shrink) {
+                TextAutoSize.StepBased(8.sp, MaterialTheme.typography.titleMedium.fontSize)
+            } else {
+                null
+            },
         )
     }
 }

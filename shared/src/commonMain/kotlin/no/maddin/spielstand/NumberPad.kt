@@ -41,7 +41,7 @@ import org.jetbrains.compose.resources.stringResource
 fun NewRoundSheet(
     game: Game,
     draft: RoundDraft,
-    onDraftChange: (RoundDraft) -> Unit,
+    onDraftChange: ((RoundDraft) -> RoundDraft) -> Unit,
     onSave: () -> Unit,
     onClose: () -> Unit,
 ) {
@@ -54,21 +54,21 @@ fun NewRoundSheet(
                 val score = draft.inputOf(id).value?.let { "  " + formatScore(it.toLong()) }.orEmpty()
                 FilterChip(
                     selected = index == draft.index,
-                    onClick = { onDraftChange(draft.goTo(index)) },
+                    onClick = { onDraftChange { it.goTo(index) } },
                     label = { Text(game.nameOf(id) + score, maxLines = 1) },
                 )
             }
         }
         ScoreDisplay(game.nameOf(draft.currentPlayer), draft.currentInput)
-        Keypad(onInput = { change -> onDraftChange(draft.edit(change)) })
+        Keypad(onInput = { change -> onDraftChange { it.edit(change) } })
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
-                onClick = { onDraftChange(draft.previous()) },
+                onClick = { onDraftChange { it.previous() } },
                 enabled = draft.index > 0,
                 modifier = Modifier.weight(1f).heightIn(min = 56.dp),
             ) { Text(stringResource(Res.string.previous)) }
             Button(
-                onClick = { if (draft.isLast) onSave() else onDraftChange(draft.next()) },
+                onClick = { if (draft.isLast) onSave() else onDraftChange { it.next() } },
                 enabled = !draft.isLast || draft.hasScores,
                 modifier = Modifier.weight(1f).heightIn(min = 56.dp),
             ) { Text(stringResource(if (draft.isLast) Res.string.save_round else Res.string.next)) }

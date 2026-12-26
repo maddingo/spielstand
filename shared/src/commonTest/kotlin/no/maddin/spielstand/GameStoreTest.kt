@@ -4,6 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class GameStoreTest {
@@ -76,5 +77,53 @@ class GameStoreTest {
         val before = store.game.value.id
         store.newGame()
         assertNotEquals(before, store.game.value.id)
+    }
+
+    private fun storeWithHalfARound(storage: FakeStorage) = GameStore(storage).apply {
+        update { it.addPlayer("Anna").addPlayer("Ben") }
+        update { it.startRound() }
+        update { game -> game.editDraft { draft -> draft.edit { it.digit(7) }.next() } }
+    }
+
+    @Test
+    fun halfEnteredRoundComesBackAfterTheAppIsClosed() {
+        val storage = FakeStorage()
+        storeWithHalfARound(storage)
+        val reopened = GameStore(storage)
+        reopened.update { it.startRound() }
+        val draft = reopened.game.value.draft!!
+        assertEquals(mapOf(1 to 7), draft.scores)
+        assertEquals(2, draft.currentPlayer)
+    }
+
+    @Test
+    fun savingTheRoundClosesTheDraft() {
+        val storage = FakeStorage()
+        storeWithHalfARound(storage).update { it.saveDraft() }
+        val saved = GameStore(storage).game.value
+        assertEquals(listOf(mapOf(1 to 7)), saved.rounds.map { it.scores })
+        assertNull(saved.draft)
+        assertEquals(saved, saved.saveDraft())
+    }
+
+    @Test
+    fun draftWithoutScoresIsNotSavedAsARound() {
+        val game = Game("x").addPlayer("Anna").startRound()
+        assertEquals(game, game.saveDraft())
+    }
+
+    @Test
+    fun newGameDropsTheDraft() {
+        val store = storeWithHalfARound(FakeStorage())
+        store.newGame()
+        assertNull(store.game.value.draft)
+    }
+
+    @Test
+    fun draftFollowsPlayersRemovedAndAdded() {
+        val game = storeWithHalfARound(FakeStorage()).game.value
+        val changed = game.removePlayer(1).addPlayer("Clara").startRound()
+        assertEquals(changed.players.map { it.id }, changed.draft!!.playerIds)
+        assertFalse(changed.draft.hasScores)
     }
 }

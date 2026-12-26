@@ -17,6 +17,8 @@ data class Game(
     val rounds: List<Round> = emptyList(),
     /** Next free id for players and rounds, never reused. */
     val nextId: Int = 1,
+    /** The round being entered. Saved with the game, so nothing typed is lost when the app is closed. */
+    val draft: RoundDraft? = null,
 ) {
     fun total(playerId: Int): Long = rounds.sumOf { (it.scores[playerId] ?: 0).toLong() }
 
@@ -53,6 +55,20 @@ data class Game(
         },
     )
 
+    /** Opens a round for entry, or continues the one already begun. */
+    fun startRound(): Game {
+        val ids = players.map { it.id }
+        return copy(draft = draft?.withPlayers(ids) ?: RoundDraft.start(ids))
+    }
+
+    fun editDraft(change: (RoundDraft) -> RoundDraft): Game = copy(draft = draft?.let(change))
+
+    /** Turns the round being entered into a real one. Without any scores it stays open. */
+    fun saveDraft(): Game {
+        val added = addRound(draft?.scores.orEmpty())
+        return if (added == this) this else added.copy(draft = null)
+    }
+
     fun addRound(scores: Map<Int, Int>): Game {
         val known = scores.filterKeys(::hasPlayer)
         if (known.isEmpty()) return this
@@ -76,7 +92,7 @@ data class Game(
     fun deleteRound(roundId: Int): Game = copy(rounds = rounds.filterNot { it.id == roundId })
 
     /** A new game with the same players and no scores. */
-    fun restarted(newId: String): Game = copy(id = newId, rounds = emptyList())
+    fun restarted(newId: String): Game = copy(id = newId, rounds = emptyList(), draft = null)
 
     private fun hasPlayer(playerId: Int) = players.any { it.id == playerId }
 }

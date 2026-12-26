@@ -25,11 +25,7 @@ sealed interface Overlay {
 
 /** Screen state that must survive rotation and Android closing the app in the background. */
 @Serializable
-data class ScreenState(
-    val overlay: Overlay? = null,
-    /** Kept when the number pad is closed, so nothing typed is lost. */
-    val draft: RoundDraft? = null,
-) {
+data class ScreenState(val overlay: Overlay? = null) {
     fun encode(): String = Json.encodeToString(this)
 
     companion object {
