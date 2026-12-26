@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spielstand</string>
+    <string name="players">Spieler</string>
+    <string name="add_players">Spieler hinzufügen</string>
+    <string name="add_player">Spieler hinzufügen</string>
+    <string name="rename_player">Spieler umbenennen</string>
+    <string name="player_name">Name</string>
+    <string name="default_player_name">Spieler %1$d</string>
+    <string name="no_players">Füge die Spieler hinzu und trage dann Runde für Runde die Punkte ein.</string>
+    <string name="no_rounds">Noch keine Runden.</string>
+    <string name="total">Summe</string>
+    <string name="round_label">R%1$d</string>
+    <string name="round_title">Runde %1$d</string>
+    <string name="add_round">Runde hinzufügen</string>
+    <string name="save_round">Runde speichern</string>
+    <string name="next">Weiter</string>
+    <string name="previous">Zurück</string>
+    <string name="change_sign">Plus oder minus</string>
+    <string name="backspace">Ziffer löschen</string>
+    <string name="new_game">Neues Spiel</string>
+    <string name="new_game_question">Neues Spiel beginnen?</string>
+    <string name="new_game_detail">Die Spieler bleiben. Alle Punkte werden gelöscht.</string>
+    <string name="new_game_confirm">Punkte löschen und beginnen</string>
+    <string name="delete_round">Runde löschen</string>
+    <string name="delete_round_question">Runde %1$d löschen?</string>
+    <string name="delete_round_detail">Alle Punkte dieser Runde werden gelöscht.</string>
+    <string name="remove_player">%1$s entfernen</string>
+    <string name="remove_player_question">%1$s entfernen?</string>
+    <string name="remove_player_detail">Die Punkte werden auch gelöscht.</string>
+    <string name="remove">Entfernen</string>
+    <string name="move_up">%1$s nach oben</string>
+    <string name="move_down">%1$s nach unten</string>
+    <string name="add">Hinzufügen</string>
+    <string name="save">Speichern</string>
+    <string name="done">Fertig</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="save_failed">Das Spiel konnte nicht gespeichert werden. Prüfe, ob auf dem Handy noch Speicherplatz frei ist.</string>
+</resources>

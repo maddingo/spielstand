@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bokmål copy: without this file, phones set to Nynorsk would show English. Keep in step with values-nb. -->
+<resources>
+    <string name="app_name">Spielstand</string>
+    <string name="players">Spillere</string>
+    <string name="add_players">Legg til spillere</string>
+    <string name="add_player">Legg til spiller</string>
+    <string name="rename_player">Gi spilleren nytt navn</string>
+    <string name="player_name">Navn</string>
+    <string name="default_player_name">Spiller %1$d</string>
+    <string name="no_players">Legg til spillerne, og før inn poengene runde for runde.</string>
+    <string name="no_rounds">Ingen runder ennå.</string>
+    <string name="total">Sum</string>
+    <string name="round_label">R%1$d</string>
+    <string name="round_title">Runde %1$d</string>
+    <string name="add_round">Legg til runde</string>
+    <string name="save_round">Lagre runde</string>
+    <string name="next">Neste</string>
+    <string name="previous">Forrige</string>
+    <string name="change_sign">Pluss eller minus</string>
+    <string name="backspace">Slett siffer</string>
+    <string name="new_game">Nytt spill</string>
+    <string name="new_game_question">Starte nytt spill?</string>
+    <string name="new_game_detail">Spillerne blir værende. Alle poeng slettes.</string>
+    <string name="new_game_confirm">Slett poeng og start</string>
+    <string name="delete_round">Slett runde</string>
+    <string name="delete_round_question">Slette runde %1$d?</string>
+    <string name="delete_round_detail">Alle poeng i denne runden slettes.</string>
+    <string name="remove_player">Fjern %1$s</string>
+    <string name="remove_player_question">Fjerne %1$s?</string>
+    <string name="remove_player_detail">Poengene slettes også.</string>
+    <string name="remove">Fjern</string>
+    <string name="move_up">Flytt %1$s opp</string>
+    <string name="move_down">Flytt %1$s ned</string>
+    <string name="add">Legg til</string>
+    <string name="save">Lagre</string>
+    <string name="done">Ferdig</string>
+    <string name="cancel">Avbryt</string>
+    <string name="save_failed">Spillet kunne ikke lagres. Sjekk at telefonen har ledig plass.</string>
+</resources>
