@@ -104,18 +104,50 @@ Then tag again. Once a version is published, use a new number instead.
 
 ### Release key
 
-Needed once, before the first release. `keytool` asks for a new password:
+Needed once, before the first release. This needs [1Password's `op` command](https://developer.1password.com/docs/cli/)
+and `gh`, both signed in. Run it in the project folder. It lets 1Password generate the password, creates
+the key, stores both in 1Password and gives them to GitHub:
+
+```sh
+(
+  set -e
+  KEY="$HOME/.config/spielstand/release.keystore"
+  REPO=maddingo/spielstand
+  [ ! -e "$KEY" ] || { echo "$KEY already exists"; exit 1; }
+  mkdir -p "$(dirname "$KEY")"
+
+  op item create --category password --title "Spielstand Release Keystore Password" \
+    --generate-password='letters,digits,40' > /dev/null
+  PW="$(op item get "Spielstand Release Keystore Password" --fields label=password --reveal)"
+  [ -n "$PW" ]
+
+  PW="$PW" mise exec -- keytool -genkeypair -keystore "$KEY" -alias spielstand \
+    -keyalg RSA -keysize 4096 -validity 20000 -dname "CN=Spielstand" -storepass:env PW
+
+  op document create "$KEY" --title "Spielstand Release Keystore" > /dev/null
+
+  base64 -w0 "$KEY" | gh secret set RELEASE_KEYSTORE --repo "$REPO"
+  printf '%s' "$PW" | gh secret set RELEASE_KEYSTORE_PASSWORD --repo "$REPO"
+)
+```
+
+Check that the copy in 1Password matches and that GitHub has both secrets:
+
+```sh
+op document get "Spielstand Release Keystore" | cmp - ~/.config/spielstand/release.keystore && echo "backup OK"
+gh secret list --repo maddingo/spielstand
+```
+
+If the script stops halfway, delete the new 1Password items and the key file before running it again. Only
+do that before the first release: without the original key and password you can't publish updates that
+install over earlier releases. Never commit the key.
+
+To get the key back on another PC:
 
 ```sh
 mkdir -p ~/.config/spielstand
-mise exec -- keytool -genkeypair -keystore ~/.config/spielstand/release.keystore -alias spielstand \
-  -keyalg RSA -keysize 4096 -validity 20000 -dname "CN=Spielstand"
-base64 -w0 ~/.config/spielstand/release.keystore | gh secret set RELEASE_KEYSTORE
-gh secret set RELEASE_KEYSTORE_PASSWORD    # asks for the same password
+op document get "Spielstand Release Keystore" --out-file ~/.config/spielstand/release.keystore
 ```
-
-Back up the key file and its password. Without them you can't publish updates that install over earlier
-releases. Never commit the key.
 
 ## Layout
 
