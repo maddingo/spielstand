@@ -1,0 +1,3 @@
+Neu: Eine Liniengrafik zeigt, wie sich die Punktestände entwickeln. Tippe oben auf das Grafiksymbol.
+Besser im Querformat: Der ganze Ziffernblock und mehr Runden passen auf den Bildschirm.
+Große Schrift ist besser lesbar.

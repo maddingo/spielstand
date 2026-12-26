@@ -35,4 +35,8 @@
     <string name="done">Ferdig</string>
     <string name="cancel">Avbryt</string>
     <string name="save_failed">Spillet kunne ikke lagres. Sjekk at telefonen har ledig plass.</string>
+    <string name="show_graph">Vis graf</string>
+    <string name="show_table">Vis tabell</string>
+    <string name="after_round">Etter runde %1$d</string>
+    <string name="graph_description">Linjegraf over poengsummene. Trykk på den for å velge en runde.</string>
 </resources>

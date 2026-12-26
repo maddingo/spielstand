@@ -8,6 +8,10 @@
 - "Add round" opens a number pad that steps through the players, with a +/− key. A skipped player stays blank and counts as 0. Tap a score to change it; long-press a round to delete it.
 - One current game, saved after every change. "New game" keeps the players and clears the scores, after asking.
 
+**Added in 1.1.0**
+- Graph of the running totals, one line per player, instead of the table (issue #1). Touching it shows the totals after that round. Drawn with Compose, no chart library.
+- Landscape layout, and columns that grow with large text.
+
 **Non-goals (v1):** win rules, templates, saved past games, charts, timers, dice.
 **Anti-goals:** accounts, ads, internet access, copying the original's name, look or code.
 

@@ -64,6 +64,20 @@ private val LightColors = lightColorScheme(
     outlineVariant = Color(0xFFC6D2CA),
 )
 
+// One colour per player, in this order. Neighbours stay apart for colour-blind eyes, and both sets were
+// checked against Paper and Board; check again before changing a colour or the order.
+private val LightSeries = listOf(
+    Color(0xFF257DE0), Color(0xFFF47230), Color(0xFF00B894), Color(0xFFF2A600),
+    Color(0xFFEE7FAC), Color(0xFF008A17), Color(0xFF6A4CE2), Color(0xFFEC4647),
+)
+private val DarkSeries = listOf(
+    Color(0xFF338CED), Color(0xFFE76624), Color(0xFF00A888), Color(0xFFD28E05),
+    Color(0xFFE24D8B), Color(0xFF0AAC23), Color(0xFF9887EF), Color(0xFFEB6263),
+)
+
+@Composable
+fun seriesColors(): List<Color> = if (isSystemInDarkTheme()) DarkSeries else LightSeries
+
 @Composable
 fun SpielstandTheme(content: @Composable () -> Unit) {
     MaterialTheme(
