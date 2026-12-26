@@ -1,0 +1,3 @@
+Nytt: En linjegraf viser hvordan poengsummene utvikler seg. Trykk på grafikonet øverst.
+Bedre i liggende format: Hele talltastaturet og flere runder får plass på skjermen.
+Stor tekst er lettere å lese.

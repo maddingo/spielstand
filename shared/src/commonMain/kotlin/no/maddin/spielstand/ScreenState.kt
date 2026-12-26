@@ -25,7 +25,11 @@ sealed interface Overlay {
 
 /** Screen state that must survive rotation and Android closing the app in the background. */
 @Serializable
-data class ScreenState(val overlay: Overlay? = null) {
+data class ScreenState(
+    val overlay: Overlay? = null,
+    /** Shows the graph instead of the table. */
+    val graph: Boolean = false,
+) {
     fun encode(): String = Json.encodeToString(this)
 
     companion object {

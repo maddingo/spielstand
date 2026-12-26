@@ -1,0 +1,3 @@
+New: a line graph shows how the totals develop. Tap the graph icon at the top.
+Better in landscape: the whole number pad and more rounds fit on the screen.
+Large text is easier to read.

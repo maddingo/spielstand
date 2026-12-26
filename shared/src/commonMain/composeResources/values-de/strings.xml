@@ -35,4 +35,8 @@
     <string name="done">Fertig</string>
     <string name="cancel">Abbrechen</string>
     <string name="save_failed">Das Spiel konnte nicht gespeichert werden. Prüfe, ob auf dem Handy noch Speicherplatz frei ist.</string>
+    <string name="show_graph">Grafik anzeigen</string>
+    <string name="show_table">Tabelle anzeigen</string>
+    <string name="after_round">Nach Runde %1$d</string>
+    <string name="graph_description">Liniengrafik der Punktestände. Berühre sie, um eine Runde zu wählen.</string>
 </resources>

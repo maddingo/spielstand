@@ -35,4 +35,8 @@
     <string name="done">Done</string>
     <string name="cancel">Cancel</string>
     <string name="save_failed">The game could not be saved. Check that the phone has free space.</string>
+    <string name="show_graph">Show graph</string>
+    <string name="show_table">Show table</string>
+    <string name="after_round">After round %1$d</string>
+    <string name="graph_description">Line graph of the running totals. Touch it to choose a round.</string>
 </resources>

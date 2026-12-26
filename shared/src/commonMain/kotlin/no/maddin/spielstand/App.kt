@@ -43,6 +43,8 @@ import no.maddin.spielstand.resources.new_game_detail
 import no.maddin.spielstand.resources.new_game_question
 import no.maddin.spielstand.resources.players
 import no.maddin.spielstand.resources.save_failed
+import no.maddin.spielstand.resources.show_graph
+import no.maddin.spielstand.resources.show_table
 import org.jetbrains.compose.resources.stringResource
 
 /** Below this height, such as a phone on its side, the screens switch to a flatter layout. */
@@ -61,10 +63,11 @@ fun App(store: GameStore, title: String) {
     val saveFailed by store.saveFailed.collectAsState()
     var screen by rememberSaveable(stateSaver = ScreenStateSaver) { mutableStateOf(ScreenState()) }
     val close = { screen = screen.copy(overlay = null) }
+    val showGraph = screen.graph && game.rounds.isNotEmpty()
     val openPlayers = { screen = screen.copy(overlay = Overlay.Players) }
     val addRound = {
         store.update { it.startRound() }
-        screen = ScreenState(Overlay.NewRound)
+        screen = screen.copy(overlay = Overlay.NewRound)
     }
 
     SpielstandTheme {
@@ -80,7 +83,7 @@ fun App(store: GameStore, title: String) {
                                 title,
                                 style = style,
                                 maxLines = 1,
-                                autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = style.fontSize),
+                                autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = style.fontSize),
                             )
                         },
                         expandedHeight = if (compact) 48.dp else TopAppBarDefaults.TopAppBarExpandedHeight,
@@ -88,6 +91,13 @@ fun App(store: GameStore, title: String) {
                             if (game.rounds.isNotEmpty()) {
                                 TextButton(onClick = { screen = screen.copy(overlay = Overlay.NewGame) }) {
                                     Text(stringResource(Res.string.new_game))
+                                }
+                                IconButton(onClick = { screen = screen.copy(graph = !showGraph) }) {
+                                    if (showGraph) {
+                                        Icon(TableIcon, stringResource(Res.string.show_table))
+                                    } else {
+                                        Icon(GraphIcon, stringResource(Res.string.show_graph))
+                                    }
                                 }
                             }
                             IconButton(onClick = openPlayers) {
@@ -124,15 +134,19 @@ fun App(store: GameStore, title: String) {
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                         )
                     }
-                    Scoreboard(
-                        game = game,
-                        compact = compact,
-                        onEditScore = { round, player ->
-                            val input = ScoreInput.of(round.scores[player.id])
-                            screen = screen.copy(overlay = Overlay.EditScore(round.id, player.id, input))
-                        },
-                        onDeleteRound = { screen = screen.copy(overlay = Overlay.DeleteRound(it.id)) },
-                    )
+                    if (showGraph && game.players.isNotEmpty()) {
+                        Graph(game, compact)
+                    } else {
+                        Scoreboard(
+                            game = game,
+                            compact = compact,
+                            onEditScore = { round, player ->
+                                val input = ScoreInput.of(round.scores[player.id])
+                                screen = screen.copy(overlay = Overlay.EditScore(round.id, player.id, input))
+                            },
+                            onDeleteRound = { screen = screen.copy(overlay = Overlay.DeleteRound(it.id)) },
+                        )
+                    }
                 }
             }
 
