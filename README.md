@@ -52,7 +52,70 @@ base64 -w0 ~/.config/.android/debug.keystore | gh secret set DEBUG_KEYSTORE
 On some PCs the key is in `~/.android/` instead.
 
 Without `gh`, add the `base64` output as a secret named `DEBUG_KEYSTORE` under Settings > Secrets and
-variables > Actions. A Play Store release needs its own release key.
+variables > Actions. Releases use their own key; see below.
+
+## Releases
+
+The git tag sets the version: `v1.2.3` becomes version 1.2.3. Set up the [release key](#release-key) once,
+then for each release:
+
+1. Push everything to `master` and check that its build passes.
+2. If you like, write release notes (see below) and push them too.
+3. Tag the commit and push the tag:
+
+   ```sh
+   git tag v1.2.3
+   git push origin v1.2.3
+   ```
+
+The workflow in `.github/workflows/release.yml` then:
+
+1. checks that the tag looks like `v1.2.3` and is on `master`
+2. runs the tests
+3. builds the APK with that version and signs it with the release key
+4. publishes a GitHub release with the notes and `spielstand-1.2.3.apk`
+
+### Version numbers
+
+Raise the major, minor or patch number as in [semantic versioning](https://semver.org). Android also needs
+a whole number that grows with every release, the version code. It is major × 10000 + minor × 100 + patch,
+so 1.2.3 becomes 10203. Minor and patch must therefore stay below 100. Pre-releases such as `v1.2.3-beta`
+are not supported. Builds without a tag are called `dev`.
+
+### Release notes
+
+The notes list the commits since the previous tag. To put your own text above them, add
+`fastlane/metadata/android/en-US/changelogs/<version code>.txt` before tagging, for example `10203.txt`.
+F-Droid shows the same text, up to 500 characters. German and Norwegian go in `de-DE` and `nb-NO`; only
+F-Droid uses those.
+
+### If a release fails
+
+Open the run under Actions to see why. If the cause was outside the code, such as a missing secret, fix it
+and choose **Re-run jobs**. If the code has to change, push the fix and move the tag, but only while no
+release has been published for it:
+
+```sh
+git push --delete origin v1.2.3
+git tag -d v1.2.3
+```
+
+Then tag again. Once a version is published, use a new number instead.
+
+### Release key
+
+Needed once, before the first release. `keytool` asks for a new password:
+
+```sh
+mkdir -p ~/.config/spielstand
+mise exec -- keytool -genkeypair -keystore ~/.config/spielstand/release.keystore -alias spielstand \
+  -keyalg RSA -keysize 4096 -validity 20000 -dname "CN=Spielstand"
+base64 -w0 ~/.config/spielstand/release.keystore | gh secret set RELEASE_KEYSTORE
+gh secret set RELEASE_KEYSTORE_PASSWORD    # asks for the same password
+```
+
+Back up the key file and its password. Without them you can't publish updates that install over earlier
+releases. Never commit the key.
 
 ## Layout
 

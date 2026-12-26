@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the release notes need the history
+
+      - name: Check the tag and write the release notes
+        id: info
+        run: .github/scripts/release-info.sh "$GITHUB_REF_NAME" "$RUNNER_TEMP/notes.md" >> "$GITHUB_OUTPUT"
+
+      - name: Get the release key
+        env:
+          RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE" ] || [ -z "$RELEASE_KEYSTORE_PASSWORD" ]; then
+            echo "::error::Set RELEASE_KEYSTORE and RELEASE_KEYSTORE_PASSWORD. See \"Release key\" in the README."
+            exit 1
+          fi
+          printf '%s' "$RELEASE_KEYSTORE" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Test
+        run: ./gradlew :shared:jvmTest --stacktrace
+
+      - name: Build the signed APK
+        env:
+          VERSION: ${{ steps.info.outputs.version }}
+          CODE: ${{ steps.info.outputs.code }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+        run: |
+          export RELEASE_KEYSTORE_FILE="$RUNNER_TEMP/release.keystore"
+          ./gradlew :androidApp:assembleRelease "-PappVersionName=$VERSION" "-PappVersionCode=$CODE" --stacktrace
+          cp androidApp/build/outputs/apk/release/androidApp-release.apk "spielstand-$VERSION.apk"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.info.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "spielstand-$VERSION.apk" \
+            --verify-tag --title "Spielstand $VERSION" --notes-file "$RUNNER_TEMP/notes.md"

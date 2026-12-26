@@ -19,8 +19,21 @@ android {
         applicationId = "no.maddin.spielstand"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1.0"
+        // The release workflow sets both from the git tag.
+        versionCode = providers.gradleProperty("appVersionCode").orNull?.toInt() ?: 1
+        versionName = providers.gradleProperty("appVersionName").orNull ?: "dev"
+    }
+
+    // Without a key, release builds still work but are unsigned.
+    providers.environmentVariable("RELEASE_KEYSTORE_FILE").orNull?.let { keystore ->
+        val password = providers.environmentVariable("RELEASE_KEYSTORE_PASSWORD").get()
+        signingConfigs.create("release") {
+            storeFile = file(keystore)
+            storePassword = password
+            keyAlias = "spielstand"
+            keyPassword = password
+        }
+        buildTypes.getByName("release") { signingConfig = signingConfigs.getByName("release") }
     }
     packaging {
         resources {
