@@ -1,0 +1,12 @@
+Spielstand holder styr på poengene i spill med flere runder, for eksempel kortspill, terningspill og brettspill. Legg til spillerne, og før inn poengene runde for runde. Appen regner ut summen.
+
+* Så mange spillere du vil. Du kan legge til, fjerne, flytte eller gi dem nytt navn når som helst, også midt i spillet.
+* Navn og summer er synlige mens du blar gjennom rundene.
+* Et stort talltastatur går gjennom spillerne og har en tast for minuspoeng.
+* Skrev du feil? Trykk på en poengsum for å endre den, eller hold inne på en runde for å slette den.
+* Spillet lagres etter hver endring.
+* «Nytt spill» sletter poengene og beholder spillerne.
+* Lyst og mørkt tema som følger telefonen.
+* På norsk, engelsk og tysk.
+
+Ingen reklame, ingen konto og ingen internettilgang. Poengene blir på telefonen din.

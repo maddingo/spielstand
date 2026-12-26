@@ -1,0 +1,12 @@
+Spielstand keeps score for games played in rounds, such as card, dice and board games. Add the players, then enter the scores round by round. The app does the adding up.
+
+* As many players as you like. Add, rename, reorder or remove them at any time, even in the middle of a game.
+* Names and totals stay visible while you scroll through the rounds.
+* A large number pad steps through the players and has a key for negative scores.
+* Made a mistake? Tap a score to change it, or press and hold a round to delete it.
+* The game is saved after every change.
+* "New game" clears the scores and keeps the players.
+* Light and dark theme, following your phone.
+* In English, German and Norwegian.
+
+No ads, no account and no internet access. Your scores stay on your phone.

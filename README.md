@@ -59,6 +59,7 @@ variables > Actions. A Play Store release needs its own release key.
 - `shared/`: scoring, saving and every screen, in common code
 - `androidApp/`: file storage, start-up and icon
 - `docs/superpowers/`: the design and the build plan
+- `fastlane/metadata/android/`: app descriptions for F-Droid, per language
 
 ## Languages
 
@@ -71,3 +72,13 @@ Nynorsk phones get Norwegian rather than English; change both together. To add a
 
 Add `iosArm64()` and `iosSimulatorArm64()` targets in `shared/build.gradle.kts`, a `GameStorage` for
 iOS and a small Xcode project. Building needs a Mac.
+
+## License
+
+Copyright (C) 2026 Martin Goldhahn
+
+Spielstand is free software: you can redistribute it and/or modify it under the terms of the GNU General
+Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
+option) any later version. It comes without any warranty. See [LICENSE](LICENSE) for the full text.
+
+SPDX-License-Identifier: GPL-3.0-or-later

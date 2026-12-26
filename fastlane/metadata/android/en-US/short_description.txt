@@ -1,0 +1,1 @@
+Scorepad for round-based card, dice and board games

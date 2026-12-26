@@ -1,0 +1,12 @@
+Spielstand zählt die Punkte bei Spielen mit mehreren Runden, zum Beispiel Karten-, Würfel- und Brettspielen. Füge die Spieler hinzu und trage dann Runde für Runde die Punkte ein. Das Zusammenrechnen übernimmt die App.
+
+* Beliebig viele Spieler. Du kannst sie jederzeit hinzufügen, umbenennen, umsortieren oder entfernen, auch mitten im Spiel.
+* Namen und Summen bleiben sichtbar, während du durch die Runden scrollst.
+* Ein großer Ziffernblock führt durch die Spieler und hat eine Taste für Minuspunkte.
+* Vertippt? Tippe auf eine Punktzahl, um sie zu ändern, oder halte eine Runde gedrückt, um sie zu löschen.
+* Das Spiel wird nach jeder Änderung gespeichert.
+* „Neues Spiel“ löscht die Punkte und behält die Spieler.
+* Helles und dunkles Design, passend zur Einstellung des Handys.
+* Auf Deutsch, Englisch und Norwegisch.
+
+Keine Werbung, kein Konto und kein Internetzugriff. Deine Punkte bleiben auf deinem Handy.
