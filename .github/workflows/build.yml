@@ -32,6 +32,8 @@ jobs:
         env:
           DEBUG_KEYSTORE: ${{ secrets.DEBUG_KEYSTORE }}
         run: |
+          # The Android plugin may look in ~/.config/.android instead, so name the folder.
+          echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
           if [ -n "$DEBUG_KEYSTORE" ]; then
             mkdir -p ~/.android
             printf '%s' "$DEBUG_KEYSTORE" | base64 --decode > ~/.android/debug.keystore

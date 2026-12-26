@@ -46,8 +46,10 @@ Android only updates an installed app if the new APK has the same signing key. T
 key from your PC (created by the first local build), run this once in the repository:
 
 ```sh
-base64 -w0 ~/.android/debug.keystore | gh secret set DEBUG_KEYSTORE
+base64 -w0 ~/.config/.android/debug.keystore | gh secret set DEBUG_KEYSTORE
 ```
+
+On some PCs the key is in `~/.android/` instead.
 
 Without `gh`, add the `base64` output as a secret named `DEBUG_KEYSTORE` under Settings > Secrets and
 variables > Actions. A Play Store release needs its own release key.
