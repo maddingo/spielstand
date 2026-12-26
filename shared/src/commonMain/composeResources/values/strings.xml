@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Spielstand</string>
     <string name="players">Players</string>
     <string name="add_players">Add players</string>
     <string name="add_player">Add player</string>

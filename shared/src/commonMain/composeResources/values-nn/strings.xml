@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Bokmål copy: without this file, phones set to Nynorsk would show English. Keep in step with values-nb. -->
 <resources>
-    <string name="app_name">Spielstand</string>
     <string name="players">Spillere</string>
     <string name="add_players">Legg til spillere</string>
     <string name="add_player">Legg til spiller</string>

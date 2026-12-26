@@ -11,6 +11,6 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val store = (application as SpielstandApplication).store
-        setContent { App(store) }
+        setContent { App(store, title = getString(R.string.app_name)) }
     }
 }

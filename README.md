@@ -26,6 +26,12 @@ mise exec -- ./gradlew :androidApp:installDebug   # build and install on a conne
 If mise is [activated in your shell](https://mise.jdx.dev/getting-started.html), you can leave out
 `mise exec --`. The APK ends up in `androidApp/build/outputs/apk/debug/`.
 
+### Spielstand Dev
+
+Debug builds, from your PC or from pushes to `master`, install as a separate app called "Spielstand Dev"
+(`no.maddin.spielstand.dev`). It sits next to the released Spielstand and has its own game, so you can test
+without touching your real scores.
+
 ### Connect a phone
 
 1. On Arch-based Linux, install the USB access rules with `sudo pacman -S android-udev`, then replug the
@@ -38,7 +44,7 @@ If mise is [activated in your shell](https://mise.jdx.dev/getting-started.html),
 ## GitHub
 
 Every push to `master` and every pull request runs the tests and builds the app. Open the run under
-Actions and download `spielstand.apk`.
+Actions and download `spielstand.apk`, which installs as [Spielstand Dev](#spielstand-dev).
 
 ### Signing
 

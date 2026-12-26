@@ -24,6 +24,9 @@ android {
         versionName = providers.gradleProperty("appVersionName").orNull ?: "dev"
     }
 
+    // A separate app, "Spielstand Dev", so it can be installed next to the released one.
+    buildTypes.getByName("debug") { applicationIdSuffix = ".dev" }
+
     // Without a key, release builds still work but are unsigned.
     providers.environmentVariable("RELEASE_KEYSTORE_FILE").orNull?.let { keystore ->
         val password = providers.environmentVariable("RELEASE_KEYSTORE_PASSWORD").get()
