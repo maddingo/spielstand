@@ -4,18 +4,40 @@ A scorepad for round-based games. Kotlin and Compose Multiplatform; Android 8.0 
 
 ## Build
 
-You need JDK 21 and the Android SDK with platform 37 (Android Studio installs it for you).
+[mise](https://mise.jdx.dev) installs everything the build needs: JDK 21 and the Android SDK. Run this once
+in the project folder. Using the SDK means accepting [Google's terms](https://developer.android.com/studio/terms).
 
 ```sh
-./gradlew :shared:jvmTest               # scoring tests, no phone needed
-./gradlew :androidApp:installDebug      # build and install on a connected phone
+mise trust
+mise install
+mise run android-sdk
 ```
 
-The APK ends up in `androidApp/build/outputs/apk/debug/`.
+The last command installs `adb`, platform 37 and the build tools in `~/Android/Sdk`, and creates
+`local.properties`, which tells Gradle where they are. Git ignores that file.
+
+Then build:
+
+```sh
+mise exec -- ./gradlew :shared:jvmTest            # scoring tests, no phone needed
+mise exec -- ./gradlew :androidApp:installDebug   # build and install on a connected phone
+```
+
+If mise is [activated in your shell](https://mise.jdx.dev/getting-started.html), you can leave out
+`mise exec --`. The APK ends up in `androidApp/build/outputs/apk/debug/`.
+
+### Connect a phone
+
+1. On Arch-based Linux, install the USB access rules with `sudo pacman -S android-udev`, then replug the
+   phone.
+2. On the phone, tap **Build number** seven times (usually under Settings > About phone), then turn on
+   **USB debugging** in Developer options.
+3. Run `mise exec -- adb devices` and accept the prompt on the phone. It should be listed
+   as `device`, not `unauthorized`.
 
 ## GitHub
 
-Every push to `main` and every pull request runs the tests and builds the app. Open the run under
+Every push to `master` and every pull request runs the tests and builds the app. Open the run under
 Actions and download `spielstand.apk`.
 
 ### Signing

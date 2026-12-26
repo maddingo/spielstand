@@ -1,0 +1,15 @@
+[tools]
+android-sdk = "latest"
+java = "21"
+
+[env]
+_.path = ["{{env.HOME}}/Android/Sdk/platform-tools"]
+
+[tasks.android-sdk]
+description = "Install the Android SDK packages and point Gradle at them"
+run = [
+  'android --no-metrics --sdk="$HOME/Android/Sdk" sdk install platform-tools',
+  'android --no-metrics --sdk="$HOME/Android/Sdk" sdk install platforms/android-37.0',
+  'android --no-metrics --sdk="$HOME/Android/Sdk" sdk install build-tools/36.0.0',
+  '[ -e local.properties ] || echo "sdk.dir=$HOME/Android/Sdk" > local.properties',
+]

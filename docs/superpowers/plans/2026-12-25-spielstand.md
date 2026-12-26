@@ -22,4 +22,4 @@
 - [x] 3. `GameStore.kt` + `GameStoreTest`: `GameStorage` interface, load, `update`, damaged file, failed save
 - [x] 4. Screens: `App`, `Scoreboard`, `NumberPad`, `PlayersSheet`, `Dialogs`, `Theme`
 - [x] 5. `androidApp`: `FileGameStorage`, activity, manifest, icon
-- [ ] 6. Run `./gradlew :shared:jvmTest :androidApp:assembleDebug`
+- [x] 6. Run `./gradlew :shared:jvmTest :androidApp:assembleDebug`
